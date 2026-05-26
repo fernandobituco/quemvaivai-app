@@ -1,0 +1,145 @@
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+expo-debug.log*
+
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage
+coverage
+*.lcov
+.nyc_output
+
+# Dependency directories
+node_modules/
+jspm_packages/
+bower_components/
+
+# Expo / React Native
+.expo/
+.expo-shared/
+expo-env.d.ts
+
+# Metro
+.metro-health-check*
+
+# React Native bundle
+*.bundle
+
+# Native build folders
+android/
+ios/
+
+# Keep native folders if using prebuild/ejected Expo
+# !android/
+# !ios/
+
+# Android
+*.apk
+*.aab
+*.keystore
+*.jks
+.gradle/
+local.properties
+captures/
+
+# iOS
+*.ipa
+*.xcworkspace
+*.xcuserdata
+*.xcodeproj/project.xcworkspace/
+DerivedData/
+build/
+
+# CocoaPods
+ios/Pods/
+Podfile.lock
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/
+
+# Hermes
+hermes-profile*
+
+# TypeScript
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Cache
+.cache
+.parcel-cache
+.temp
+tmp/
+temp/
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Yarn
+.yarn-integrity
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# npm
+.npm
+
+# pnpm
+.pnpm-store/
+
+# ESLint / Stylelint
+.eslintcache
+.stylelintcache
+
+# IDEs
+.idea/
+.vscode/
+.vscode-test/
+
+# Optional REPL history
+.node_repl_history
+
+# Output packages
+*.tgz
+
+# Firebase
+.firebase/
+
+# Serverless
+.serverless/
+
+# DynamoDB Local
+.dynamodb/
+
+# TernJS
+.tern-port
