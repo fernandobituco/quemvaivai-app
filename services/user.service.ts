@@ -1,6 +1,13 @@
 import Api from './api';
 import NoInterceptorApi from './nointerceptorapi';
 
+type CreateUser = {
+    name: string;
+    email: string;
+    password: string;
+    passwordConfirmation: string;
+};
+
 export const getProfile = async () => {
   const response = await Api.get(
     '/users/profile'
@@ -9,7 +16,7 @@ export const getProfile = async () => {
   return response.data;
 };
 
-export const createUser = async (user: unknown) => {
+export const createUser = async (user: CreateUser) => {
   const response =
     await NoInterceptorApi.post(
       '/users',

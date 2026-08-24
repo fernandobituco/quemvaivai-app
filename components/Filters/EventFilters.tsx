@@ -44,10 +44,12 @@ const EventFilters = ({
 
     const statusOptions = [
         {
+            key: "upcoming",
             value: 0,
             label: t("upcoming"),
         },
         {
+            key: "past",
             value: 1,
             label: t("past"),
         },
@@ -55,14 +57,17 @@ const EventFilters = ({
 
     const situationOptions = [
         {
+            key: "going",
             value: "1",
             label: t("i.going"),
         },
         {
+            key: "interested",
             value: "2",
             label: t("i.interested"),
         },
         {
+            key: "not.going",
             value: "3",
             label: t("i.not.going"),
         },
@@ -70,10 +75,12 @@ const EventFilters = ({
 
     const groupFilterOptions = [
         {
+            key: "all",
             value: "",
             label: t("all.groups"),
         },
         {
+            key: "no.group",
             value: 0,
             label: t("no.group"),
         },

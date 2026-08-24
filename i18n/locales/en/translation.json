@@ -135,5 +135,7 @@
     "filters": "Filters",
     "no.groups": "No groups",
     "no.next.event": "No upcoming events",
-    "next.event.in": "Next event in"
+    "next.event.in": "Next event in",
+    "owner": "Owner",
+    "moderator": "Moderator"
 }

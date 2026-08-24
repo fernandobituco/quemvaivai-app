@@ -4,15 +4,15 @@ import EventMembersDialog from "@/components/Dialogs/EventMemberDialog";
 import UserEventStatusDialog from "@/components/Dialogs/UserEventStatusDialog";
 import { useLoading } from "@/contexts/LoadingContext";
 import * as EventService from "@/services/events.service";
+import { styles } from "@/styles/styles";
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
     ActivityIndicator,
     ScrollView,
-    StyleSheet,
     Text,
-    View,
+    View
 } from "react-native";
 
 const EventView = () => {
@@ -154,77 +154,5 @@ const EventView = () => {
         </>
     );
 };
-
-const styles = StyleSheet.create({
-    container: {
-        flexGrow: 1,
-        padding: 16,
-        justifyContent: "center",
-    },
-
-    card: {
-        width: "100%",
-        backgroundColor: "#fff",
-        borderRadius: 12,
-        padding: 20,
-        gap: 18,
-    },
-
-    title: {
-        fontSize: 24,
-        fontWeight: "700",
-        textAlign: "center",
-    },
-
-    group: {
-        fontSize: 14,
-        color: "#777",
-    },
-
-    topRow: {
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 8,
-    },
-
-    dateContainer: {
-        flexDirection: "row",
-        alignItems: "center",
-        flexShrink: 1,
-    },
-
-    date: {
-        fontSize: 13,
-        fontWeight: "500",
-        flexShrink: 1,
-    },
-
-    icon: {
-        marginRight: 5,
-    },
-
-    section: {
-        flexDirection: "row",
-        alignItems: "flex-start",
-        borderWidth: 1,
-        borderColor: "#ddd",
-        borderRadius: 8,
-        padding: 14,
-    },
-
-    secondaryText: {
-        flex: 1,
-        color: "#666",
-        fontSize: 14,
-        lineHeight: 21,
-    },
-
-    loading: {
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-    },
-});
 
 export default EventView;

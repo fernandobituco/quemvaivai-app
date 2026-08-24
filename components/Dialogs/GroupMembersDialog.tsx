@@ -1,3 +1,7 @@
+import { useLoading } from '@/contexts/LoadingContext';
+import { useNotification } from '@/contexts/NotificationContext';
+import { useThemeMode } from '@/contexts/ThemeContext';
+import { styles } from '@/styles/styles';
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
 import React, { useEffect, useState } from 'react';
@@ -6,15 +10,10 @@ import {
     Modal,
     Pressable,
     ScrollView,
-    StyleSheet,
     Text,
-    View,
+    View
 } from 'react-native';
 import QRCode from 'react-native-qrcode-svg';
-
-import { useLoading } from '@/contexts/LoadingContext';
-import { useNotification } from '@/contexts/NotificationContext';
-import { useThemeMode } from '@/contexts/ThemeContext';
 
 import * as GroupUserService from '@/services/groupuser.service';
 
@@ -502,19 +501,12 @@ export default function GroupMembersDialog({
                         ]}
                     >
                         <Pressable
-                            onPress={
-                                showInvite
-                                    ? () => setShowInvite(false)
-                                    : handleClose
-                            }
+                            onPress={handleClose}
                             style={({ pressed }) => [
                                 styles.footerButton,
                                 styles.outlinedButton,
                                 {
-                                    borderColor:
-                                        showInvite
-                                            ? theme.palette.primary.main
-                                            : theme.palette.error.main,
+                                    borderColor: theme.palette.error.main,
                                 },
                                 pressed && styles.pressed,
                             ]}
@@ -523,290 +515,73 @@ export default function GroupMembersDialog({
                                 style={[
                                     styles.footerButtonText,
                                     {
-                                        color: showInvite
-                                            ? theme.palette.primary.main
-                                            : theme.palette.error.main,
+                                        color: theme.palette.error.main,
                                     },
                                 ]}
                             >
-                                {showInvite
-                                    ? t('back.to.list')
-                                    : t('close')}
+                                {t('close')}
                             </Text>
                         </Pressable>
 
-                        {canEdit && !showInvite && (
-                            <Pressable
-                                onPress={handleGenerateInvite}
-                                style={({ pressed }) => [
-                                    styles.footerButton,
-                                    {
-                                        backgroundColor:
-                                            theme.palette.primary.main,
-                                    },
-                                    pressed && styles.pressed,
-                                ]}
-                            >
-                                <Ionicons
-                                    name="person-add-outline"
-                                    size={18}
-                                    color="#fff"
-                                />
-
-                                <Text
-                                    style={[
-                                        styles.footerButtonText,
+                        {canEdit &&
+                            (!showInvite ? (
+                                <Pressable
+                                    onPress={handleGenerateInvite}
+                                    style={({ pressed }) => [
+                                        styles.footerButton,
                                         {
-                                            color: '#fff',
+                                            backgroundColor:
+                                                theme.palette.primary.main,
                                         },
+                                        pressed && styles.pressed,
                                     ]}
                                 >
-                                    {t('add.new')} {t('member')}
-                                </Text>
-                            </Pressable>
-                        )}
+                                    <Ionicons
+                                        name="person-add-outline"
+                                        size={18}
+                                        color="#fff"
+                                    />
+
+                                    <Text
+                                        style={[
+                                            styles.footerButtonText,
+                                            {
+                                                color: '#fff',
+                                            },
+                                        ]}
+                                    >
+                                        {t('add.new')} {t('member')}
+                                    </Text>
+                                </Pressable>
+                            ) : (
+                                <Pressable
+                                    onPress={() =>
+                                        setShowInvite(false)
+                                    }
+                                    style={({ pressed }) => [
+                                        styles.footerButton,
+                                        {
+                                            backgroundColor:
+                                                theme.palette.primary.main,
+                                        },
+                                        pressed && styles.pressed,
+                                    ]}
+                                >
+                                    <Text
+                                        style={[
+                                            styles.footerButtonText,
+                                            {
+                                                color: '#fff',
+                                            },
+                                        ]}
+                                    >
+                                        {t("back.to.list")}
+                                    </Text>
+                                </Pressable>
+                            ))}
                     </View>
                 </View>
             </View>
         </Modal>
     );
 }
-
-const styles = StyleSheet.create({
-    overlay: {
-        flex: 1,
-
-        backgroundColor: 'rgba(0,0,0,0.55)',
-
-        justifyContent: 'center',
-        alignItems: 'center',
-
-        padding: 20,
-    },
-
-    dialog: {
-        width: '100%',
-        maxWidth: 450,
-        maxHeight: '80%',
-
-        borderRadius: 16,
-
-        overflow: 'hidden',
-
-        elevation: 10,
-
-        shadowOffset: {
-            width: 0,
-            height: 5,
-        },
-
-        shadowOpacity: 0.25,
-        shadowRadius: 10,
-    },
-
-    header: {
-        minHeight: 60,
-
-        flexDirection: 'row',
-        alignItems: 'center',
-
-        justifyContent: 'space-between',
-
-        paddingHorizontal: 20,
-
-        borderBottomWidth: 1,
-    },
-
-    title: {
-        flex: 1,
-
-        fontSize: 20,
-        fontWeight: '700',
-
-        marginRight: 12,
-    },
-
-    content: {
-        minHeight: 280,
-        maxHeight: 450,
-    },
-
-    membersList: {
-        paddingHorizontal: 16,
-    },
-
-    memberItem: {
-        minHeight: 64,
-
-        flexDirection: 'row',
-        alignItems: 'center',
-
-        justifyContent: 'space-between',
-
-        borderBottomWidth: StyleSheet.hairlineWidth,
-    },
-
-    memberInfo: {
-        flex: 1,
-
-        flexDirection: 'row',
-        alignItems: 'center',
-
-        marginRight: 8,
-    },
-
-    avatar: {
-        width: 40,
-        height: 40,
-
-        borderRadius: 20,
-
-        alignItems: 'center',
-        justifyContent: 'center',
-
-        marginRight: 12,
-    },
-
-    avatarText: {
-        color: '#fff',
-
-        fontSize: 16,
-        fontWeight: '700',
-    },
-
-    nameContainer: {
-        flex: 1,
-    },
-
-    memberName: {
-        fontSize: 15,
-        fontWeight: '600',
-    },
-
-    roleText: {
-        fontSize: 12,
-
-        marginTop: 2,
-    },
-
-    actions: {
-        flexDirection: 'row',
-
-        alignItems: 'center',
-
-        gap: 4,
-    },
-
-    iconButton: {
-        width: 40,
-        height: 40,
-
-        alignItems: 'center',
-        justifyContent: 'center',
-
-        borderRadius: 20,
-    },
-
-    inviteContainer: {
-        flex: 1,
-
-        alignItems: 'center',
-        justifyContent: 'center',
-
-        padding: 20,
-
-        gap: 16,
-    },
-
-    inviteTitle: {
-        fontSize: 15,
-        fontWeight: '600',
-
-        textAlign: 'center',
-    },
-
-    linkContainer: {
-        width: '100%',
-
-        flexDirection: 'row',
-        alignItems: 'center',
-
-        gap: 8,
-    },
-
-    link: {
-        flex: 1,
-
-        fontSize: 13,
-    },
-
-    copyButton: {
-        width: 42,
-        height: 42,
-
-        alignItems: 'center',
-        justifyContent: 'center',
-
-        borderRadius: 21,
-    },
-
-    qrContainer: {
-        padding: 12,
-
-        borderRadius: 8,
-    },
-
-    emptyText: {
-        textAlign: 'center',
-
-        fontSize: 15,
-
-        paddingVertical: 40,
-    },
-
-    footer: {
-        flexDirection: 'row',
-
-        justifyContent: 'space-between',
-
-        alignItems: 'center',
-
-        gap: 10,
-
-        padding: 16,
-
-        borderTopWidth: 1,
-    },
-
-    footerButton: {
-        minHeight: 44,
-
-        flex: 1,
-
-        borderRadius: 8,
-
-        flexDirection: 'row',
-
-        alignItems: 'center',
-        justifyContent: 'center',
-
-        gap: 6,
-
-        paddingHorizontal: 12,
-    },
-
-    outlinedButton: {
-        borderWidth: 1,
-    },
-
-    footerButtonText: {
-        fontSize: 14,
-        fontWeight: '600',
-
-        textAlign: 'center',
-    },
-
-    pressed: {
-        opacity: 0.65,
-    },
-});

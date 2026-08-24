@@ -1,4 +1,5 @@
-import { MaterialIcons } from "@expo/vector-icons";
+import { useThemeMode } from '@/contexts/ThemeContext';
+import { Ionicons } from '@expo/vector-icons';
 import React from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -24,6 +25,7 @@ const EventMembersButton = ({
 }: EventMembersButtonProps) => {
     const { t } = useTranslation();
     const { width } = useWindowDimensions();
+    const { theme } = useThemeMode();
 
     const isMobile = width < 600;
 
@@ -38,30 +40,46 @@ const EventMembersButton = ({
                 ]}
             >
                 <View style={styles.info}>
-                    <MaterialIcons name="people" size={18} />
+                <Ionicons
+                    name="people-outline"
+                    size={19}
+                    color={theme.palette.primary.main}
+                />
 
-                    <Text style={styles.value}>
-                        {Going}
-                    </Text>
+                <Text style={[styles.value, {
+                    color: theme.palette.text.primary
+                }]}>
+                    {Going}
+                </Text>
 
-                    <Text style={styles.secondary}>
-                        {t("users.going")}
-                    </Text>
-                </View>
-
-                <View style={styles.info}>
-                    <MaterialIcons name="people" size={18} />
-
-                    <Text style={styles.value}>
-                        {Interested}
-                    </Text>
-
-                    <Text style={styles.secondary}>
-                        {t("users.interested")}
-                    </Text>
-                </View>
+                <Text style={[styles.secondary, {
+                    color: theme.palette.text.primary
+                }]}>
+                    {t("users.going")}
+                </Text>
             </View>
-        </Pressable>
+
+            <View style={styles.info}>
+                <Ionicons
+                    name="people-outline"
+                    size={19}
+                    color={theme.palette.primary.main}
+                />
+
+                <Text style={[styles.value, {
+                    color: theme.palette.text.primary
+                }]}>
+                    {Interested}
+                </Text>
+
+                <Text style={[styles.secondary, {
+                    color: theme.palette.text.primary
+                }]}>
+                    {t("users.interested")}
+                </Text>
+            </View>
+        </View>
+        </Pressable >
     );
 };
 

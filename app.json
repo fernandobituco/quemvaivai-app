@@ -8,7 +8,6 @@
     "scheme": "quemvaivaiapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
-
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.quemvaivai.app",
@@ -16,20 +15,16 @@
         "applinks:quemvaivai.vercel.app"
       ]
     },
-
     "android": {
       "package": "com.quemvaivai.app",
-
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-
       "intentFilters": [
         {
           "action": "VIEW",
@@ -53,12 +48,10 @@
         }
       ]
     },
-
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
-
     "plugins": [
       "expo-router",
       [
@@ -76,10 +69,16 @@
       "expo-secure-store",
       "@react-native-community/datetimepicker"
     ],
-
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "90f4e091-a118-4ef9-ac56-8ca739df718b"
+      }
+    },
+    "owner": "bituco"
   }
 }

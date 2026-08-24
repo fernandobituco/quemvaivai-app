@@ -68,13 +68,8 @@ export default function Groups() {
                     'error',
                 );
             }
-        } catch (error) {
-            console.error('Erro ao buscar grupos:', error);
-
-            showNotification(
-                t('server.comunication.error'),
-                'error',
-            );
+        } catch (err: any) {
+            showNotification(err?.response?.data?.Error || t('error.occurred'), "error");
         } finally {
             hideLoading();
         }

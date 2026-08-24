@@ -1,3 +1,7 @@
+import { useLoading } from '@/contexts/LoadingContext';
+import { useNotification } from '@/contexts/NotificationContext';
+import { useThemeMode } from '@/contexts/ThemeContext';
+import { styles } from '@/styles/styles';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
@@ -6,14 +10,9 @@ import {
     ActivityIndicator,
     Pressable,
     ScrollView,
-    StyleSheet,
     Text,
     View,
 } from 'react-native';
-
-import { useLoading } from '@/contexts/LoadingContext';
-import { useNotification } from '@/contexts/NotificationContext';
-import { useThemeMode } from '@/contexts/ThemeContext';
 
 import GroupMembersDialog from '@/components/Dialogs/GroupMembersDialog';
 import * as GroupService from '@/services/groups.service';
@@ -174,7 +173,7 @@ export default function GroupView() {
 
                     <View
                         style={[
-                            styles.descriptionContainer,
+                            styles.fieldContainer,
                             {
                                 borderColor: theme.palette.divider,
                             },
@@ -182,7 +181,7 @@ export default function GroupView() {
                     >
                         <Text
                             style={[
-                                styles.descriptionLabel,
+                                styles.label,
                                 {
                                     color: theme.palette.text.secondary,
                                 },
@@ -193,9 +192,15 @@ export default function GroupView() {
 
                         <Text
                             style={[
-                                styles.description,
+                                styles.input,
+                                styles.descriptionInput,
                                 {
                                     color: theme.palette.text.primary,
+                                    borderColor:
+                                        theme.palette.divider,
+                                    backgroundColor:
+                                        theme.palette.background
+                                            .default,
                                 },
                             ]}
                         >
@@ -214,81 +219,3 @@ export default function GroupView() {
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-    },
-
-    center: {
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-
-    content: {
-        padding: 16,
-        paddingBottom: 32,
-    },
-
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 16,
-    },
-
-    backButton: {
-        width: 40,
-        height: 40,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-
-    headerSpacer: {
-        width: 40,
-    },
-
-    title: {
-        flex: 1,
-        textAlign: 'center',
-        fontSize: 22,
-        fontWeight: '700',
-    },
-
-    card: {
-        borderWidth: 1,
-        borderRadius: 16,
-        padding: 20,
-    },
-
-    membersButton: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 10,
-        borderWidth: 1,
-        borderRadius: 10,
-        padding: 14,
-        marginBottom: 24,
-    },
-
-    membersText: {
-        fontSize: 16,
-        fontWeight: '600',
-    },
-
-    descriptionContainer: {
-        borderWidth: 1,
-        borderRadius: 10,
-        padding: 16,
-    },
-
-    descriptionLabel: {
-        fontSize: 13,
-        marginBottom: 8,
-    },
-
-    description: {
-        fontSize: 16,
-        lineHeight: 24,
-    },
-});

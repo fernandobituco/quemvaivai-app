@@ -115,17 +115,24 @@ const EventCard = ({
                     {
                         borderTopColor: getStatusColor(),
                         minHeight: 200,
+                        backgroundColor: theme.palette.background.paper,
                     },
                 ]}
             >
                 <View style={styles.header}>
                     <View style={styles.headerText}>
-                        <Text style={styles.title} numberOfLines={1}>
+                        <Text style={[styles.title,
+                        {
+                            color: theme.palette.text.primary
+                        }
+                        ]} numberOfLines={1}>
                             {Title}
                         </Text>
 
                         {GroupName && (
-                            <Text style={styles.groupName} numberOfLines={1}>
+                            <Text style={[styles.groupName, {
+                                color: theme.palette.text.primary
+                            }]} numberOfLines={1}>
                                 {t("group")}: {GroupName}
                             </Text>
                         )}
@@ -150,7 +157,9 @@ const EventCard = ({
                         <View style={styles.infoItem}>
                             <Text style={styles.infoIcon}>📅</Text>
                             <Text
-                                style={styles.infoText}
+                                style={[styles.infoText, {
+                                    color: theme.palette.text.primary
+                                }]}
                                 numberOfLines={1}
                             >
                                 {formatEventDate(eventDate)}
@@ -163,7 +172,9 @@ const EventCard = ({
                         >
                             <Text style={styles.infoIcon}>📍</Text>
                             <Text
-                                style={styles.infoText}
+                                style={[styles.infoText, {
+                                    color: theme.palette.text.primary
+                                }]}
                                 numberOfLines={1}
                             >
                                 {Location || t("no.location")}
@@ -246,7 +257,6 @@ const styles = StyleSheet.create({
         borderColor: "#ddd",
         borderTopWidth: 3,
         borderRadius: 12,
-        backgroundColor: "#fff",
         overflow: "hidden",
         marginBottom: 12,
     },

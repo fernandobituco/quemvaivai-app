@@ -1,3 +1,8 @@
+import Button from '@/components/Buttons';
+import PasswordInput from '@/components/PasswordInput';
+import SlidingPanel from '@/components/SlidingPanel';
+import TextInput from '@/components/TextInput';
+import { styles } from '@/styles/styles';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -6,21 +11,17 @@ import {
     Platform,
     Pressable,
     ScrollView,
-    StyleSheet,
     Text,
-    View,
+    View
 } from 'react-native';
-
-import Button from '@/components/Buttons';
-import PasswordInput from '@/components/PasswordInput';
-import SlidingPanel from '@/components/SlidingPanel';
-import TextInput from '@/components/TextInput';
 
 import GlobalSwitches from '@/components/Switches/GlobalSwitches';
 import { useAuth } from "@/contexts/AuthContext";
 import { useLoading } from '@/contexts/LoadingContext';
 import { useNotification } from '@/contexts/NotificationContext';
 import { useThemeMode } from '@/contexts/ThemeContext';
+
+import * as UserService from "@/services/user.service";
 
 export default function LoginScreen() {
     const router = useRouter();
@@ -83,6 +84,29 @@ export default function LoginScreen() {
             }
         } catch (e) {
             console.log('Login error:', e);
+        } finally {
+            hideLoading();
+        }
+    };
+
+    const handleRegister = async () => {
+        showLoading();
+
+        try {
+            const registerResponse = await UserService.createUser({
+                name: createUserForm.name,
+                email: createUserForm.email,
+                password: createUserForm.password,
+                passwordConfirmation: createUserForm.passwordconfirmation
+            });
+
+            if (registerResponse.success) {
+                showNotification(t('will.receive.confimation.email'), 'success');
+            } else {
+                showNotification(registerResponse.error ?? t('register.error'), 'error');
+            }
+        } catch (err: any) {
+            showNotification(err?.response?.data?.Error || t('error.occurred'), "error");
         } finally {
             hideLoading();
         }
@@ -298,6 +322,7 @@ export default function LoginScreen() {
                                     onPress={() => {
                                         // Futuramente:
                                         // criar usuário
+                                        handleRegister();
                                     }}
                                 />
 
@@ -328,51 +353,3 @@ export default function LoginScreen() {
         </KeyboardAvoidingView>
     );
 }
-
-const styles = StyleSheet.create({
-    screen: {
-        flex: 1,
-    },
-
-    container: {
-        flex: 1,
-        overflow: 'hidden',
-    },
-
-    formContainer: {
-        position: 'absolute',
-        left: 0,
-        right: 0,
-        bottom: 0,
-        top: '25%',
-    },
-
-    scrollContent: {
-        paddingHorizontal: 24,
-        paddingTop: 24,
-        paddingBottom: 32,
-    },
-
-    title: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        textAlign: 'center',
-        marginBottom: 24,
-    },
-
-    forgotPassword: {
-        fontSize: 14,
-        marginBottom: 24,
-    },
-
-    registerRow: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginTop: 24,
-    },
-
-    registerText: {
-        fontSize: 14,
-    },
-});

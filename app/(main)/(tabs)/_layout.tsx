@@ -78,6 +78,7 @@ export default function TabsLayout() {
                             color={color}
                         />
                     ),
+                    href: null,
                 }}
             />
         </Tabs>

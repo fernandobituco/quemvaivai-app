@@ -1,3 +1,4 @@
+import { styles } from '@/styles/styles';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
@@ -7,7 +8,6 @@ import {
     Alert,
     Pressable,
     ScrollView,
-    StyleSheet,
     Text,
     TextInput,
     View,
@@ -156,7 +156,7 @@ export default function GroupEdit() {
 
                             if (response?.StatusCode === 200) {
                                 showNotification(
-                                    t('delete.success'),
+                                    t('group.delete.success'),
                                     'success'
                                 );
 
@@ -454,129 +454,3 @@ export default function GroupEdit() {
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-    },
-
-    center: {
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-
-    content: {
-        flexGrow: 1,
-        width: '100%',
-        padding: 16,
-        paddingBottom: 32,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-
-    contentInner: {
-        width: '100%',
-        maxWidth: 700,
-    },
-
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 16,
-    },
-
-    backButton: {
-        width: 40,
-        height: 40,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-
-    headerSpacer: {
-        width: 40,
-    },
-
-    title: {
-        flex: 1,
-        textAlign: 'center',
-        fontSize: 22,
-        fontWeight: '700',
-    },
-
-    card: {
-        width: '100%',
-        borderWidth: 1,
-        borderRadius: 16,
-        padding: 20,
-    },
-
-    membersButton: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 10,
-        borderWidth: 1,
-        borderRadius: 10,
-        padding: 14,
-        marginBottom: 24,
-    },
-
-    membersText: {
-        fontSize: 16,
-        fontWeight: '600',
-    },
-
-    fieldContainer: {
-        marginBottom: 20,
-    },
-
-    label: {
-        fontSize: 14,
-        fontWeight: '600',
-        marginBottom: 8,
-    },
-
-    input: {
-        borderWidth: 1,
-        borderRadius: 10,
-        paddingHorizontal: 14,
-        paddingVertical: 12,
-        fontSize: 16,
-    },
-
-    descriptionInput: {
-        minHeight: 120,
-    },
-
-    actions: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        gap: 12,
-        marginTop: 8,
-    },
-
-    actionButton: {
-        flex: 1,
-        minHeight: 48,
-        borderRadius: 10,
-        alignItems: 'center',
-        justifyContent: 'center',
-        flexDirection: 'row',
-        gap: 8,
-    },
-
-    deleteButton: {
-        borderWidth: 1,
-    },
-
-    deleteButtonText: {
-        fontSize: 15,
-        fontWeight: '700',
-    },
-
-    saveButtonText: {
-        color: '#fff',
-        fontSize: 15,
-        fontWeight: '700',
-    },
-});

@@ -1,3 +1,6 @@
+import * as GroupService from '@/services/groups.service';
+import * as GroupUserService from '@/services/groupuser.service';
+import { styles } from '@/styles/styles';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
@@ -5,13 +8,9 @@ import { useTranslation } from 'react-i18next';
 import {
     Pressable,
     ScrollView,
-    StyleSheet,
     Text,
     View,
 } from 'react-native';
-
-import * as GroupService from '@/services/groups.service';
-import * as GroupUserService from '@/services/groupuser.service';
 
 import { useLoading } from '@/contexts/LoadingContext';
 import { useThemeMode } from '@/contexts/ThemeContext';
@@ -221,92 +220,3 @@ export default function GroupInvite() {
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        padding: 16,
-        justifyContent: 'center',
-    },
-
-    card: {
-        width: '100%',
-        maxWidth: 800,
-        maxHeight: '100%',
-        alignSelf: 'center',
-        borderRadius: 16,
-        borderWidth: 1,
-        overflow: 'hidden',
-    },
-
-    content: {
-        padding: 24,
-        gap: 24,
-    },
-
-    title: {
-        fontSize: 22,
-        fontWeight: '700',
-        textAlign: 'center',
-    },
-
-    body: {
-        gap: 20,
-    },
-
-    groupName: {
-        fontSize: 32,
-        fontWeight: '700',
-    },
-
-    membersButton: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        alignSelf: 'flex-start',
-        gap: 6,
-        paddingVertical: 6,
-    },
-
-    memberCount: {
-        fontSize: 15,
-        fontWeight: '600',
-    },
-
-    membersText: {
-        fontSize: 15,
-    },
-
-    description: {
-        fontSize: 16,
-        lineHeight: 24,
-    },
-
-    actions: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        gap: 12,
-        marginTop: 20,
-    },
-
-    button: {
-        flex: 1,
-        minHeight: 48,
-        borderRadius: 8,
-        alignItems: 'center',
-        justifyContent: 'center',
-        paddingHorizontal: 16,
-    },
-
-    cancelButton: {
-        borderWidth: 1,
-    },
-
-    buttonText: {
-        fontSize: 15,
-        fontWeight: '700',
-    },
-
-    pressed: {
-        opacity: 0.65,
-    },
-});

@@ -14,13 +14,13 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { styles } from '@/styles/styles';
 import {
     ActivityIndicator,
     Pressable,
     ScrollView,
-    StyleSheet,
     Text,
-    View,
+    View
 } from 'react-native';
 
 const EventEdit = () => {
@@ -445,98 +445,5 @@ const EventEdit = () => {
         </View>
     );
 };
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-    },
-
-    content: {
-        flexGrow: 1,
-        width: '100%',
-        padding: 16,
-        paddingBottom: 32,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-
-    contentInner: {
-        width: '100%',
-        maxWidth: 700,
-    },
-
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 16,
-    },
-
-    backButton: {
-        width: 40,
-        height: 40,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-
-    backText: {
-        fontSize: 36,
-        lineHeight: 36,
-    },
-
-    headerSpacer: {
-        width: 40,
-    },
-
-    title: {
-        flex: 1,
-        textAlign: 'center',
-        fontSize: 22,
-        fontWeight: '700',
-    },
-
-    card: {
-        width: '100%',
-        borderWidth: 1,
-        borderRadius: 16,
-        padding: 20,
-        gap: 16,
-    },
-
-    actions: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        gap: 12,
-        marginTop: 8,
-    },
-
-    actionButton: {
-        flex: 1,
-        minHeight: 48,
-        borderRadius: 10,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-
-    deleteButton: {
-        borderWidth: 1,
-    },
-
-    deleteText: {
-        fontSize: 15,
-        fontWeight: '700',
-    },
-
-    saveText: {
-        color: '#fff',
-        fontSize: 15,
-        fontWeight: '700',
-    },
-
-    loading: {
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-});
 
 export default EventEdit;

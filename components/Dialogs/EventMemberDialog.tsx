@@ -1,3 +1,9 @@
+import { useLoading } from "@/contexts/LoadingContext";
+import { useNotification } from "@/contexts/NotificationContext";
+import { useThemeMode } from '@/contexts/ThemeContext';
+import * as UserEventService from "@/services/userevent.service";
+import { styles } from "@/styles/styles";
+import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -5,15 +11,10 @@ import {
     Modal,
     Pressable,
     ScrollView,
-    StyleSheet,
     Text,
     View
 } from "react-native";
 import QRCode from "react-native-qrcode-svg";
-
-import { useLoading } from "@/contexts/LoadingContext";
-import { useNotification } from "@/contexts/NotificationContext";
-import * as UserEventService from "@/services/userevent.service";
 
 type EventMembersDialogProps = {
     event: any;
@@ -30,20 +31,12 @@ const EventMembersDialog = ({
 }: EventMembersDialogProps) => {
     const { t } = useTranslation();
 
-    const { showLoading, hideLoading } =
-        useLoading();
-
-    const { showNotification } =
-        useNotification();
-
-    const [showInvite, setShowInvite] =
-        useState(false);
-
-    const [inviteLink, setInviteLink] =
-        useState("");
-
-    const [members, setMembers] =
-        useState<any[]>([]);
+    const { showLoading, hideLoading } = useLoading();
+    const { showNotification } = useNotification();
+    const [showInvite, setShowInvite] = useState(false);
+    const [inviteLink, setInviteLink] = useState("");
+    const [members, setMembers] = useState<any[]>([]);
+    const { theme } = useThemeMode();
 
     const getMembers = async () => {
         if (!event?.Id) return;
@@ -218,20 +211,82 @@ const EventMembersDialog = ({
             onRequestClose={handleClose}
         >
             <View style={styles.overlay}>
-                <View style={styles.dialog}>
-                    <Text style={styles.title}>
-                        {event?.Title}
-                    </Text>
+                <View style={[
+                    styles.dialog,
+                    {
+                        backgroundColor:
+                            theme.palette.background.paper,
+                    },
+                ]}>
 
+                    {/* Header */}
+                    <View
+                        style={[
+                            styles.header,
+                            {
+                                borderBottomColor:
+                                    theme.palette.divider,
+                            },
+                        ]}
+                    >
+                        <Text
+                            style={[
+                                styles.title,
+                                {
+                                    color:
+                                        theme.palette.text.primary,
+                                },
+                            ]}
+                            numberOfLines={1}
+                        >
+                            {event?.Title}
+                        </Text>
+
+                        <Pressable
+                            onPress={handleClose}
+                            hitSlop={8}
+                        >
+                            <Ionicons
+                                name="close"
+                                size={26}
+                                color={theme.palette.text.primary}
+                            />
+                        </Pressable>
+                    </View>
+
+
+                    {/* Conteúdo */}
                     {!showInvite ? (
-                        <>
+                        <View style={styles.content}>
                             <ScrollView
-                                style={styles.memberList}
-                            >
-                                {members.map((member) => (
+                                showsVerticalScrollIndicator={false}
+                                contentContainerStyle={
+                                    styles.membersList
+                                }
+                            >{members.length === 0 ? (
+                                <Text
+                                    style={[
+                                        styles.emptyText,
+                                        {
+                                            color:
+                                                theme.palette.text.secondary,
+                                        },
+                                    ]}
+                                >
+                                    {t('no.members') ||
+                                        'Nenhum membro encontrado'}
+                                </Text>
+                            ) : (
+                                members.map((member) => (
                                     <View
                                         key={member.Id}
-                                        style={styles.member}
+                                        style={[
+                                            styles.memberItem,
+                                            {
+                                                borderBottomColor:
+                                                    theme.palette.divider,
+                                            },
+                                        ]}
                                     >
                                         <View style={styles.memberInfo}>
                                             <Text
@@ -266,7 +321,7 @@ const EventMembersDialog = ({
                                             member.Role !== 1 && (
                                                 <View
                                                     style={
-                                                        styles.memberActions
+                                                        styles.actions
                                                     }
                                                 >
                                                     <Pressable
@@ -303,12 +358,18 @@ const EventMembersDialog = ({
                                                 </View>
                                             )}
                                     </View>
-                                ))}
+                                )))}
                             </ScrollView>
-                        </>
+                        </View>
                     ) : (
                         <View style={styles.inviteContainer}>
-                            <Text style={styles.inviteText}>
+                            <Text style={[
+                                styles.inviteTitle,
+                                {
+                                    color:
+                                        theme.palette.text.primary,
+                                },
+                            ]}>
                                 {t("share.this.link")}
                             </Text>
 
@@ -330,46 +391,83 @@ const EventMembersDialog = ({
                                 </Pressable>
                             </View>
 
-                            <QRCode
-                                value={inviteLink}
-                                size={180}
-                            />
+
+                            <View
+                                style={[
+                                    styles.qrContainer,
+                                    {
+                                        backgroundColor: '#fff',
+                                    },
+                                ]}
+                            >
+                                <QRCode
+                                    value={inviteLink}
+                                    size={180}
+                                />
+                            </View>
                         </View>
                     )}
 
-                    <View style={styles.actions}>
+                    {/* Footer */}
+                    <View
+                        style={[
+                            styles.footer,
+                            {
+                                borderTopColor:
+                                    theme.palette.divider,
+                            },
+                        ]}>
                         <Pressable
                             onPress={handleClose}
-                            style={[
-                                styles.button,
-                                styles.closeButton,
+                            style={({ pressed }) => [
+                                styles.footerButton,
+                                styles.outlinedButton,
+                                {
+                                    borderColor: theme.palette.error.main,
+                                },
+                                pressed && styles.pressed,
                             ]}
                         >
                             <Text
-                                style={styles.closeText}
+                                style={[
+                                    styles.footerButtonText,
+                                    {
+                                        color: theme.palette.error.main,
+                                    },
+                                ]}
                             >
-                                {t("close")}
+                                {t('close')}
                             </Text>
                         </Pressable>
 
                         {canEdit &&
                             (!showInvite ? (
                                 <Pressable
-                                    onPress={
-                                        handleGenerateInvite
-                                    }
-                                    style={[
-                                        styles.button,
-                                        styles.inviteButton,
+                                    onPress={handleGenerateInvite}
+                                    style={({ pressed }) => [
+                                        styles.footerButton,
+                                        {
+                                            backgroundColor:
+                                                theme.palette.primary.main,
+                                        },
+                                        pressed && styles.pressed,
                                     ]}
                                 >
+                                    <Ionicons
+                                        name="person-add-outline"
+                                        size={18}
+                                        color="#fff"
+                                    />
+
                                     <Text
-                                        style={
-                                            styles.inviteTextButton
-                                        }
+                                        style={[
+                                            styles.footerButtonText,
+                                            {
+                                                color: '#fff',
+                                            },
+                                        ]}
                                     >
-                                        {t("add.new")}{" "}
-                                        {t("member")}
+                                        {t('add.new')} {t('member')}
                                     </Text>
                                 </Pressable>
                             ) : (
@@ -377,15 +475,22 @@ const EventMembersDialog = ({
                                     onPress={() =>
                                         setShowInvite(false)
                                     }
-                                    style={[
-                                        styles.button,
-                                        styles.inviteButton,
+                                    style={({ pressed }) => [
+                                        styles.footerButton,
+                                        {
+                                            backgroundColor:
+                                                theme.palette.primary.main,
+                                        },
+                                        pressed && styles.pressed,
                                     ]}
                                 >
                                     <Text
-                                        style={
-                                            styles.inviteTextButton
-                                        }
+                                        style={[
+                                            styles.footerButtonText,
+                                            {
+                                                color: '#fff',
+                                            },
+                                        ]}
                                     >
                                         {t("back.to.list")}
                                     </Text>
@@ -397,132 +502,5 @@ const EventMembersDialog = ({
         </Modal>
     );
 };
-
-const styles = StyleSheet.create({
-    overlay: {
-        flex: 1,
-        backgroundColor:
-            "rgba(0,0,0,0.5)",
-        justifyContent: "center",
-        padding: 16,
-    },
-
-    dialog: {
-        backgroundColor: "#fff",
-        borderRadius: 14,
-        maxHeight: "80%",
-        padding: 20,
-    },
-
-    title: {
-        fontSize: 20,
-        fontWeight: "700",
-        marginBottom: 16,
-    },
-
-    memberList: {
-        minHeight: 200,
-    },
-
-    member: {
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "space-between",
-        paddingVertical: 12,
-        borderBottomWidth: 1,
-        borderBottomColor: "#eee",
-    },
-
-    memberInfo: {
-        flex: 1,
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 10,
-    },
-
-    memberName: {
-        flex: 1,
-        fontSize: 15,
-    },
-
-    status: {
-        borderWidth: 1,
-        borderRadius: 5,
-        paddingHorizontal: 6,
-        paddingVertical: 3,
-        fontSize: 12,
-    },
-
-    memberActions: {
-        flexDirection: "row",
-        gap: 4,
-    },
-
-    actionButton: {
-        padding: 8,
-    },
-
-    inviteContainer: {
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 14,
-        minHeight: 300,
-    },
-
-    inviteText: {
-        fontSize: 14,
-        textAlign: "center",
-    },
-
-    linkContainer: {
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 8,
-    },
-
-    link: {
-        flex: 1,
-        color: "#1976d2",
-        fontSize: 13,
-    },
-
-    copyButton: {
-        padding: 8,
-    },
-
-    actions: {
-        flexDirection: "row",
-        justifyContent: "space-between",
-        gap: 12,
-        marginTop: 16,
-    },
-
-    button: {
-        flex: 1,
-        paddingVertical: 12,
-        borderRadius: 8,
-        alignItems: "center",
-    },
-
-    closeButton: {
-        borderWidth: 1,
-        borderColor: "#d32f2f",
-    },
-
-    closeText: {
-        color: "#d32f2f",
-        fontWeight: "600",
-    },
-
-    inviteButton: {
-        borderWidth: 1,
-        borderColor: "#1976d2",
-    },
-
-    inviteTextButton: {
-        color: "#1976d2",
-        fontWeight: "600",
-    },
-});
 
 export default EventMembersDialog;

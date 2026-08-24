@@ -23,6 +23,7 @@ import * as EventService from "@/services/events.service";
 import * as GroupService from "@/services/groups.service";
 
 interface GroupOption {
+    key: string | number;
     value: number | string;
     label: string;
 }
@@ -88,6 +89,8 @@ const Events = () => {
                 } else {
                     showNotification(response.Error);
                 }
+            } catch (err: any) {
+                showNotification(err?.response?.data?.Error || t('error.occurred'), "error");
             } finally {
                 hideLoading();
             }
@@ -105,17 +108,12 @@ const Events = () => {
                 const mappedResponse: GroupOption[] = (
                     response.Data || []
                 ).map((group: any) => ({
+                    key: group.Id,
                     value: group.Id,
                     label: group.Name,
                 }));
 
-                setGroupOptions([
-                    {
-                        value: "",
-                        label: t("no.group"),
-                    },
-                    ...mappedResponse,
-                ]);
+                setGroupOptions(mappedResponse);
             }
         } catch (error) {
             showNotification(t("error.fetching.groups"));
