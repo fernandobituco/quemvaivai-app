@@ -75,9 +75,7 @@ const EventMembersDialog = ({
             ? `:${port}`
             : "";
 
-        setInviteLink(
-            `${host}${portString}/events-invite/${event.InviteCode}`
-        );
+        setInviteLink(`${host}${portString}/events-invite/${event.InviteCode}`);
 
         setShowInvite(true);
     };

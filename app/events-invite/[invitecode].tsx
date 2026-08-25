@@ -1,5 +1,5 @@
-import * as GroupService from '@/services/groups.service';
-import * as GroupUserService from '@/services/groupuser.service';
+import * as EventService from '@/services/events.service';
+import * as UserEventService from '@/services/userevent.service';
 import { styles } from '@/styles/styles';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -15,16 +15,16 @@ import {
 import { useLoading } from '@/contexts/LoadingContext';
 import { useThemeMode } from '@/contexts/ThemeContext';
 
-import GroupMembersDialog from '@/components/Dialogs/GroupMembersDialog';
+import EventMembersDialog from '@/components/Dialogs/EventMemberDialog';
 
-type Group = {
-    Id: number;
-    Name: string;
-    Description: string;
-    MemberCount: number;
+type Event = {
+    Id?: number;
+    Title?: string;
+    Description?: string;
+    MemberCount?: number;
 };
 
-export default function GroupInvite() {
+export default function EventInvite() {
     const { invitecode } = useLocalSearchParams<{ invitecode: string }>();
     const router = useRouter();
 
@@ -32,16 +32,16 @@ export default function GroupInvite() {
     const { showLoading, hideLoading } = useLoading();
     const { theme } = useThemeMode();
 
-    const [group, setGroup] = useState<Group>({ Id: 0, Name: '', Description: '', MemberCount: 0 });
+    const [event, setEvent] = useState<Event>({});
     const [membersDialog, setMembersDialog] = useState(false);
 
-    const getGroup = async () => {
+    const getEvent = async () => {
         try {
             showLoading();
 
-            const response = await GroupService.getGroupByCode(invitecode);
+            const response = await EventService.getEventByCode(invitecode);
 
-            setGroup(response.Data);
+            setEvent(response.Data);
         } finally {
             hideLoading();
         }
@@ -49,30 +49,30 @@ export default function GroupInvite() {
 
     useEffect(() => {
         if (invitecode) {
-            getGroup();
+            getEvent();
         }
     }, [invitecode]);
 
-    const handleJoin = async () => {
+    const handleJoin = async (status: number) => {
         try {
             showLoading();
 
-            await GroupUserService.joinGroup(invitecode);
+            await UserEventService.joinEvent(invitecode, status);
 
-            router.push('/groups');
+            router.push('/events');
         } finally {
             hideLoading();
         }
     };
 
     const handleCancel = () => {
-        router.push('/groups');
+        router.push('/events');
     };
 
     return (
         <View
             style={[
-                styles.container,
+                styles.overlay,
                 {
                     backgroundColor: theme.palette.background.default,
                 },
@@ -99,19 +99,19 @@ export default function GroupInvite() {
                             },
                         ]}
                     >
-                        Você foi convidado para este grupo
+                        Você foi convidado para este evento
                     </Text>
 
                     <View style={styles.body}>
                         <Text
                             style={[
-                                styles.groupName,
+                                styles.title,
                                 {
                                     color: theme.palette.text.primary,
                                 },
                             ]}
                         >
-                            {group?.Name}
+                            {event.Title}
                         </Text>
 
                         <Pressable
@@ -132,7 +132,7 @@ export default function GroupInvite() {
                                     },
                                 ]}
                             >
-                                {group?.MemberCount ?? 0}
+                                {event.MemberCount ?? 0}
                             </Text>
 
                             <Text
@@ -147,7 +147,7 @@ export default function GroupInvite() {
                             </Text>
                         </Pressable>
 
-                        {group?.Description && (
+                        {event.Description && (
                             <Text
                                 style={[
                                     styles.description,
@@ -156,19 +156,19 @@ export default function GroupInvite() {
                                     },
                                 ]}
                             >
-                                {group.Description}
+                                {event.Description}
                             </Text>
                         )}
                     </View>
 
                     <View style={styles.actions}>
                         <Pressable
-                            onPress={handleCancel}
+                            onPress={() => handleJoin(3)}
                             style={({ pressed }) => [
                                 styles.button,
-                                styles.cancelButton,
                                 {
-                                    borderColor: theme.palette.error.main,
+                                    borderColor:
+                                        theme.palette.error.main,
                                 },
                                 pressed && styles.pressed,
                             ]}
@@ -181,17 +181,17 @@ export default function GroupInvite() {
                                     },
                                 ]}
                             >
-                                {t('cancel')}
+                                {t('i.not.going')}
                             </Text>
                         </Pressable>
 
                         <Pressable
-                            onPress={handleJoin}
+                            onPress={() => handleJoin(2)}
                             style={({ pressed }) => [
                                 styles.button,
                                 {
-                                    backgroundColor:
-                                        theme.palette.primary.main,
+                                    borderColor:
+                                        theme.palette.info.main,
                                 },
                                 pressed && styles.pressed,
                             ]}
@@ -200,19 +200,42 @@ export default function GroupInvite() {
                                 style={[
                                     styles.buttonText,
                                     {
-                                        color: '#fff',
+                                        color: theme.palette.info.main,
                                     },
                                 ]}
                             >
-                                {t('join')}
+                                {t('i.interested')}
+                            </Text>
+                        </Pressable>
+
+                        <Pressable
+                            onPress={() => handleJoin(1)}
+                            style={({ pressed }) => [
+                                styles.button,
+                                {
+                                    borderColor:
+                                        theme.palette.success.main,
+                                },
+                                pressed && styles.pressed,
+                            ]}
+                        >
+                            <Text
+                                style={[
+                                    styles.buttonText,
+                                    {
+                                        color: theme.palette.success.main,
+                                    },
+                                ]}
+                            >
+                                {t('i.going')}
                             </Text>
                         </Pressable>
                     </View>
                 </ScrollView>
             </View>
 
-            <GroupMembersDialog
-                group={group}
+            <EventMembersDialog
+                event={event}
                 open={membersDialog}
                 onClose={() => setMembersDialog(false)}
                 canEdit={false}

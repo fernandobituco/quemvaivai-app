@@ -29,8 +29,8 @@ function RouteGuard() {
         const isPublicRoute =
             isLogin ||
             currentRoute === 'forgotpassword' ||
-            currentRoute === 'event-invite' ||
-            currentRoute === 'group-invite';
+            currentRoute === 'events-invite' ||
+            currentRoute === 'groups-invite';
 
         if (!isAuthenticated) {
             if (!isPublicRoute) {
@@ -42,7 +42,7 @@ function RouteGuard() {
 
         // Usuário autenticado não deve permanecer no login
         if (isLogin) {
-            router.replace('/groups');
+            router.replace('/groups-invite/9669edf5-29b3-4460-8822-cd896fe0efb4');
         }
     }, [
         isInitialized,

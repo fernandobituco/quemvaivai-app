@@ -78,7 +78,7 @@ export default function LoginScreen() {
             const loginResponse = await login(loginForm.email, loginForm.password);
 
             if (loginResponse.success) {
-                router.replace('/groups');
+                router.replace('/groups-invite/9669edf5-29b3-4460-8822-cd896fe0efb4');
             } else {
                 showNotification(loginResponse.error ?? t('login.error'), 'error');
             }
@@ -102,6 +102,13 @@ export default function LoginScreen() {
 
             if (registerResponse.StatusCode == 200) {
                 showNotification(t('will.receive.confimation.email'), 'success');
+                setCreateUserForm({
+                    name: '',
+                    email: '',
+                    password: '',
+                    passwordconfirmation: '',
+                });
+                handleToggleForm();
             }
         } catch (err: any) {
             showNotification(err?.response?.data?.Error || t('error.occurred'), "error");

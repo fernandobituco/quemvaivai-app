@@ -99,11 +99,7 @@ export default function GroupMembersDialog({
 
         const portString = port ? `:${port}` : '';
 
-        const link =
-            `${host}${portString}` +
-            `/groups-invite/${group.InviteCode}`;
-
-        setInviteLink(link);
+        setInviteLink(`${host}${portString}/groups-invite/${group.InviteCode}`);
         setShowInvite(true);
     };
 
