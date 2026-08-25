@@ -100,10 +100,8 @@ export default function LoginScreen() {
                 passwordConfirmation: createUserForm.passwordconfirmation
             });
 
-            if (registerResponse.success) {
+            if (registerResponse.StatusCode == 200) {
                 showNotification(t('will.receive.confimation.email'), 'success');
-            } else {
-                showNotification(registerResponse.error ?? t('register.error'), 'error');
             }
         } catch (err: any) {
             showNotification(err?.response?.data?.Error || t('error.occurred'), "error");

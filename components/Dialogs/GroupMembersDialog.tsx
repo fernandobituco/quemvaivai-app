@@ -100,7 +100,7 @@ export default function GroupMembersDialog({
         const portString = port ? `:${port}` : '';
 
         const link =
-            `https://${host}${portString}` +
+            `${host}${portString}` +
             `/groups-invite/${group.InviteCode}`;
 
         setInviteLink(link);
